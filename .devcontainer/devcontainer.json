@@ -1,0 +1,11 @@
+{
+  "name": "HME resupply demo (Node 22)",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "postCreateCommand": "npm test",
+  "customizations": {
+    "vscode": {
+      "extensions": ["GitHub.copilot", "GitHub.copilot-chat"]
+    }
+  },
+  "hostRequirements": { "cpus": 2 }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "hme-resupply-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synthetic CPAP resupply eligibility API used for GitHub Copilot demos.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  }
+}

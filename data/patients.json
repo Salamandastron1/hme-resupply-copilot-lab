@@ -1,0 +1,18 @@
+[
+  {
+    "id": "DEMO-0001",
+    "orders": [
+      { "code": "CPAP-CUSHION-FULL", "lastFilled": "2026-11-01" },
+      { "code": "CPAP-FILTER-DISP", "lastFilled": "2026-11-20" },
+      { "code": "CPAP-TUBING", "lastFilled": "2026-08-15" }
+    ]
+  },
+  {
+    "id": "DEMO-0002",
+    "orders": [
+      { "code": "CPAP-PILLOWS", "lastFilled": "2026-11-25" },
+      { "code": "CPAP-HEADGEAR", "lastFilled": "2026-05-01" },
+      { "code": "CPAP-CHAMBER", "lastFilled": "2026-10-01" }
+    ]
+  }
+]
