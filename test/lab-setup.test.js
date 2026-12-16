@@ -58,3 +58,60 @@ test("repository includes LAB-SETUP.md, devcontainer, workflows, and zero custom
   assert.match(setupText, /Codespaces/);
   assert.match(setupText, /GitHub Copilot/);
 });
+
+const workshopCases = [
+  {
+    name: "WORKSHOP.md exists and is linked from README.md and LAB-SETUP.md",
+    check: () => {
+      const workshopPath = path.join(ROOT, "WORKSHOP.md");
+      assert.ok(fs.existsSync(workshopPath), "Missing WORKSHOP.md");
+      const readme = fs.readFileSync(path.join(ROOT, "README.md"), "utf8");
+      const labSetup = fs.readFileSync(path.join(ROOT, "LAB-SETUP.md"), "utf8");
+      assert.match(readme, /WORKSHOP\.md/);
+      assert.match(labSetup, /WORKSHOP\.md/);
+    },
+  },
+  {
+    name: "LAB-SETUP.md covers Enterprise Managed Users organization-owned Codespaces billing",
+    check: () => {
+      const labSetup = fs.readFileSync(path.join(ROOT, "LAB-SETUP.md"), "utf8");
+      assert.match(labSetup, /organization-owned/i);
+    },
+  },
+  {
+    name: "WORKSHOP.md covers both template-repo and shared-repo or local VS Code self-paced paths",
+    check: () => {
+      const text = fs.readFileSync(path.join(ROOT, "WORKSHOP.md"), "utf8");
+      assert.match(text, /Use this template/i);
+      assert.match(text, /git switch -c/i);
+      assert.match(text, /npm test/);
+    },
+  },
+  {
+    name: "WORKSHOP.md includes copy-paste prompts and checkpoints for skill, test-writer, Agent Mode, and cloud agent",
+    check: () => {
+      const text = fs.readFileSync(path.join(ROOT, "WORKSHOP.md"), "utf8");
+      assert.match(text, /\/explain-eligibility/);
+      assert.match(text, /test-writer/);
+      assert.match(text, /onlyDue=true/);
+      assert.match(text, /O2-CANNULA/);
+      assert.match(text, /Checkpoint/i);
+      assert.match(text, /git restore/);
+    },
+  },
+  {
+    name: "no markdown file contains customer identifiers, em dashes, or curly quotes",
+    check: () => {
+      for (const rel of ["README.md", "LAB-SETUP.md", "WORKSHOP.md", "spec.md"]) {
+        const text = fs.readFileSync(path.join(ROOT, rel), "utf8");
+        assert.doesNotMatch(text, /adapthealth|ahcodev|zucchiatti/i);
+        assert.doesNotMatch(text, /[\u2013\u2014\u2018\u2019\u201c\u201d]/);
+      }
+    },
+  },
+];
+
+for (const c of workshopCases) {
+  test(c.name, c.check);
+}
+

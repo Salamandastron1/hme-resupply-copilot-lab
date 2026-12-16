@@ -1,7 +1,10 @@
 # HME resupply demo API
 
 A small, synthetic API that answers one question: which CPAP supplies is a patient due for today?
-Used for GitHub Copilot demos. All patient IDs (`DEMO-nnnn`) and replacement intervals are made up.
+Used for GitHub Copilot demos and hands-on workshops. All patient IDs (`DEMO-nnnn`) and replacement intervals are made up.
+
+- **Hands-on Workshop & Self-Paced Lesson Plan:** [WORKSHOP.md](./WORKSHOP.md)
+- **Organization & Attendee Setup Checklist:** [LAB-SETUP.md](./LAB-SETUP.md)
 
 ## Run
 
@@ -25,3 +28,5 @@ No runtime dependencies. Node 22 or later.
 | `.github/agents/` | Custom agents |
 | `.github/skills/` | Agent skills |
 | `.mcp.json` | MCP servers (GitHub MCP server) |
+| `WORKSHOP.md` | Self-paced and instructor-led 60-minute hands-on lesson plan |
+| `LAB-SETUP.md` | Organization-owner GitHub Codespaces and policy checklist |
